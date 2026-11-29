@@ -1,5 +1,0 @@
-# 2 GB przy 1.8 GB RAM: zapas na chwilowe skoki (MySQL VPS1 + kontenery),
-# a nie stałe źródło pamięci — dysk jest wielokrotnie wolniejszy od RAM-u
-swap_file: /swapfile
-swap_size: 2G
-swap_swappiness: 10
