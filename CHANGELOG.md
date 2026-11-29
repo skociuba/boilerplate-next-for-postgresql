@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0](https://github.com/skociuba/boilerplate-next-for-postgresql/compare/v1.4.1...v1.5.0) (2026-11-29)
+
+
+### Features
+
+* **ansible:** add swap role ([aa9116a](https://github.com/skociuba/boilerplate-next-for-postgresql/commit/aa9116a0706fec146581180494194d658f6a3770))
+* **ansible:** add swap role ([05c86ed](https://github.com/skociuba/boilerplate-next-for-postgresql/commit/05c86ede60ff709604521375a5b3aa71c3c158d0))
+
 ## [1.4.1](https://github.com/skociuba/boilerplate-next-for-postgresql/compare/v1.4.0...v1.4.1) (2026-11-22)
 
 
