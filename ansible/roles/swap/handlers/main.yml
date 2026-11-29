@@ -1,5 +1,0 @@
-# Plik w /etc/sysctl.d działa sam dopiero po restarcie; sysctl -p
-# stosuje go od razu, bez restartu serwera
-- name: Apply swappiness
-  ansible.builtin.command: sysctl -p /etc/sysctl.d/99-swap.conf
-  changed_when: true

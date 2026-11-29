@@ -7,7 +7,7 @@ container on a VPS behind nginx, next to the
 
 **Live:** [app](https://skociuba-vps2.duckdns.org/vps2) ·
 [status page](https://stats.uptimerobot.com/BinXvsm3RH) ·
-server setup: [ansible/](ansible/README.md)
+server setup: Ansible in a separate private repo (`vps2-infra`)
 
 ## Highlights
 
@@ -23,8 +23,8 @@ server setup: [ansible/](ansible/README.md)
   blank page, and Sentry reports from the browser and from server rendering, with readable stack
   traces (source maps uploaded in CI, not served publicly).
 - **Delivery** — every pull request runs ESLint (with Prettier), unit tests, a dependency audit, the
-  E2E suite, an Ansible lint and a production build (which also type-checks) with a Trivy scan. Releases are versioned by
-  release-please and deployed after a manual approval.
+  E2E suite and a production build (which also type-checks) with a Trivy scan. Releases are
+  versioned by release-please and deployed after a manual approval.
 - **Privacy** — no analytics, trackers or scripts loaded from third parties; error reports to Sentry
   carry no personal data. The [privacy policy](https://skociuba-vps2.duckdns.org/vps2/privacy)
   matches what the code stores and sends.
@@ -45,9 +45,8 @@ server setup: [ansible/](ansible/README.md)
 ## Delivery pipeline
 
 1. **Pull request** — `test` (ESLint with Prettier, unit tests, dependency audit with documented
-   exceptions in [audit-allowlist.json](audit-allowlist.json)), `e2e` (Playwright on the real stack),
-   `ansible` (playbook syntax and lint) and `build` (production image, which also type-checks, plus a
-   Trivy scan).
+   exceptions in [audit-allowlist.json](audit-allowlist.json)), `e2e` (Playwright on the real stack)
+   and `build` (production image, which also type-checks, plus a Trivy scan).
 2. **Merge to `master`** — the image is pushed as `:<commit-sha>` and source maps go to Sentry.
    release-please keeps a release PR open with the next version and changelog.
 3. **Merge the release PR** — tags `vX.Y.Z`, retags the scanned image as `:X.Y.Z` and `:latest` and
@@ -123,6 +122,5 @@ src/
   instrumentation*.ts  Sentry setup for the browser and the server
 messages/              translations (pl, en)
 e2e/                   Playwright tests and the stack they run against
-ansible/               server configuration (see ansible/README.md)
 scripts/               dependency audit with an allowlist, rollback
 ```

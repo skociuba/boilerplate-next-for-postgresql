@@ -3,7 +3,7 @@
 // Wyjątek: samo /vps2 (strona główna przy basePath, którą next-intl
 // przepisuje na /vps2/pl). Next gubi tam nagłówki — zarówno z headers() w
 // next.config, jak i ustawione w middleware — więc dla tego jednego adresu
-// dokłada je nginx (ansible/roles/nginx/templates/project.conf.j2,
+// dokłada je nginx (repo vps2-infra: roles/nginx/templates/project.conf.j2,
 // location = /vps2). Zmiana tutaj = zmiana tam.
 //
 // CSP jest celowo częściowa: Next.js wstrzykuje skrypty inline, więc
