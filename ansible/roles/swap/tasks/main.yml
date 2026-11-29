@@ -1,0 +1,41 @@
+# Sam odczyt, więc wolno go wykonać także w --check (check_mode: false),
+# a changed_when: false, bo niczego nie zmienia
+- name: Check which swap is already active
+  ansible.builtin.command: swapon --show=NAME --noheadings
+  register: swap_active
+  changed_when: false
+  check_mode: false
+
+# creates: jeśli plik już istnieje, zadanie się nie wykona (idempotencja
+# dla poleceń, które same z siebie nie wiedzą, że już były wykonane).
+# Skutek uboczny: zmiana swap_size nie powiększy istniejącego pliku.
+# mkswap w tym samym zadaniu, bo formatować wolno tylko świeży plik —
+# mkswap na aktywnym swapie by go zniszczył.
+- name: Create and format the swap file (readable by root only)
+  ansible.builtin.shell: >
+    fallocate -l {{ swap_size }} {{ swap_file }}
+    && chmod 600 {{ swap_file }}
+    && mkswap {{ swap_file }}
+  args:
+    creates: '{{ swap_file }}'
+
+# when pilnuje, żeby uruchomić tylko nieaktywny swap; jeśli zadanie
+# w ogóle się wykona, to zawsze coś zmienia
+- name: Enable the swap file
+  ansible.builtin.command: swapon {{ swap_file }}
+  when: swap_file not in swap_active.stdout
+  changed_when: true
+
+- name: Enable swap at boot
+  ansible.builtin.lineinfile:
+    path: /etc/fstab
+    line: '{{ swap_file }} none swap sw 0 0'
+
+# Bez tego jądro przenosi do swapu nawet przy wolnym RAM-ie i aplikacje
+# zwalniają; 10 = swap dopiero wtedy, gdy pamięci naprawdę brakuje
+- name: Use swap only when RAM runs out
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-swap.conf
+    content: "vm.swappiness = {{ swap_swappiness }}\n"
+    mode: '0644'
+  notify: Apply swappiness
