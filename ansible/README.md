@@ -6,6 +6,7 @@ this playbook sets up what they run on.
 
 | Role      | What it manages                                                                                  |
 | --------- | ------------------------------------------------------------------------------------------------ |
+| `swap`    | 2 GB `/swapfile` (OOM protection on 1.8 GB RAM), swappiness 10, enabled at boot                  |
 | `base`    | Docker and Compose v2, daemon defaults (log limits, live-restore), app directories               |
 | `certbot` | certbot and its nginx plugin; checks that the Let's Encrypt certificate exists                   |
 | `nginx`   | the shared site config (VPS1, VPS2, VPS3 on one server), validated before reload                 |

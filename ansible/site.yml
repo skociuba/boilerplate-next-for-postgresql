@@ -8,6 +8,10 @@
   # Kolejność ma znaczenie: konfiguracja nginx wskazuje na pliki
   # certyfikatu, więc certbot musi być sprawdzony przed nginx
   roles:
+    # Swap jako pierwszy: przy 1.8 GB RAM instalacja paczek i start
+    # kontenerów potrafiły wywołać OOM killera (padał MySQL)
+    - role: swap
+      tags: [swap]
     - role: base
       tags: [base]
     - role: certbot
